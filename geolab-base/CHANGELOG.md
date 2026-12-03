@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.10.3] - 2026-12-03
+
+### Added
+
+- test_image.py: the smoke tests from test_notebook.ipynb as a pytest module (one test per package, CLI tool, and security fix)
+- the Dockerfile runs test_image.py at the end of the build, so the build fails, and the image isn't pushed, if any test fails
+
+### Changed
+
+- pin jupyterlab-topbar-stop-server to 0.3.0 in requirements.txt (previously unpinned)
+
 ## [0.10.2] - 2026-10-28
 
 ### Changed

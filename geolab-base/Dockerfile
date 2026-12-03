@@ -61,6 +61,18 @@ RUN mamba remove -n base -y conda-lock gitpython dulwich virtualenv \
         "pip>=26.2.0" "setuptools>=83" \
     && mamba clean -yaf
 
+# ── Smoke tests ───────────────────────────────────────────────────
+# Run test_image.py (copied to ${HOME} with the rest of this folder)
+# against the finished image, so a broken package or a dropped
+# security fix fails the build and the image is never pushed.
+# The tests run with HOME set to a temporary folder, removed in the
+# same step, so the config and cache files that packages write on
+# import (matplotlib, pint, gmt, jupyter, ...) don't end up in the image.
+RUN mkdir -p /tmp/smoke-home \
+    && HOME=/tmp/smoke-home PYTHONDONTWRITEBYTECODE=1 \
+       python -m pytest -p no:cacheprovider -q ${HOME}/test_image.py \
+    && rm -rf /tmp/smoke-home
+
 # Default command for standalone use. JupyterHub spawning passes
 # its own command (jupyterhub-singleuser), which start respects.
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser"]

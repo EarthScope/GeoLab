@@ -179,6 +179,3 @@ docs/.DS_Store
 
 # Trivy vulnerability scan output
 trivy*
-
-# Local conda-lock virtual-package spec for geolab-gpu (not committed)
-geolab-gpu/virtual-packages.yml
