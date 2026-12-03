@@ -8,7 +8,7 @@ earthscopestraintools
 
 # --- Jupyter add-ons ---
 jupyterlab_jupyterbook_navigation
-jupyterlab-topbar-stop-server
+jupyterlab-topbar-stop-server==0.3.0
 
 # --- Geophysics ---
 
